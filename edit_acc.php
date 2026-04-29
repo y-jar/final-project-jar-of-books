@@ -79,7 +79,7 @@ $user = $result->fetch_assoc();
                     var res = JSON.parse(this.responseText);
                     document.getElementById("message").textContent = res.message;
                     
-                    // only update the header if the acc update was correct
+                    // [update-username] only update the header if the acc update was correct
                     if (res.success) {
                         document.getElementById("userAccSettingsHeader").textContent = "Account Settings for " + username + "!";
                     }
