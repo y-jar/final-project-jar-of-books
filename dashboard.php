@@ -8,15 +8,15 @@ if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
 }
-
+require "db.php"; // forgot to add this haha, was wondering why the books wernt showing
 // fetch all books and place in $books :P
 $result = $conn->query("
-    SELECT b.book, b.title, b.price, b.stock_status, a.first_name, a.last_name
+    SELECT b.book_id, b.title, b.price, b.stock_status, a.first_name, a.last_name
     FROM books b
     LEFT JOIN authors a ON b.author_id = a.author_id
     ORDER BY a.last_name ASC
 ");
-$books = $result->fetch_all(MYSQL_ASSOC);
+$books = $result->fetch_all(MYSQLI_ASSOC);
 ?>
 
 
@@ -34,7 +34,7 @@ $books = $result->fetch_all(MYSQL_ASSOC);
     <p>You are logged in.</p>
 
 
-    <!-- nav -->
+    <!-- nav will show the cart count, edit acccount page, and logout page -->
     <nav>
         <!-- Cart -->
         <a href="cart.php"> View Cart
@@ -46,14 +46,19 @@ $books = $result->fetch_all(MYSQL_ASSOC);
                     foreach ($_SESSION["cart"] as $item) {
                         $cartCount += $item["quantity"];
                     }
+                } else {
+                    // start the cart anyway
+                    if (!isset($_SESSION["cart"])) {
+                        $_SESSION["cart"] = [];
+                    }   
                 }
                 // if cart count is up, it will update.
                 if ($cartCount > 0) echo "(" . $cartCount . ")";
             ?>
-        </a>
+        </a><br>
         
         <!-- Account stuff -->
-        <a href="edit_acc.php">Edit ur Account</a>
+        <a href="edit_acc.php">Edit ur Account</a><br>
         <a href="logout.php">Logout</a>
     </nav>
 
@@ -133,6 +138,13 @@ $books = $result->fetch_all(MYSQL_ASSOC);
                     setTimeout(function() { btn.disabled = false;}, 800);
                 }
             };
+
+            // i forgot this./... wow
+            xhttp.open("POST", "cart_action.php", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("action=add&book_id=" + encodeURIComponent(bookId)); 
+            // NOTE, [action=add] and [book_id=" + encodeURIComponent(bookId)] will be used
+            // to check in order to add to the cart
         } // end of addtocart
 
         // update the cart count when adding books.
