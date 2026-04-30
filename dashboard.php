@@ -9,7 +9,7 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// fetch all books and place in $books
+// fetch all books and place in $books :P
 $result = $conn->query("
     SELECT b.book, b.title, b.price, b.stock_status, a.first_name, a.last_name
     FROM books b
@@ -88,8 +88,7 @@ $books = $result->fetch_all(MYSQL_ASSOC);
                 <?php endif ?>
 
                 <!-- price -->
-                <small><?php  ?>
-                </small><br>
+                <small><?php echo number_format($book["price"], 2); ?></small><br>
 
                 <!-- stock & add to cart button -->
                 <small><?php echo htmlspecialchars(
@@ -113,11 +112,35 @@ $books = $result->fetch_all(MYSQL_ASSOC);
     <!-- Script to handle the interactions from my user -->
     <script>
         // add to cart
-        function addToCart(){
+        function addToCart(bookId, btn){
+            // turn off button so the user wont mess up anything
+            btn.disabled = true;
 
+            // ajax request and handler stuff
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var res = JSON.parse(this.responseText);
+                    var msg = document.getElementById("msg-" + bookId);
+                    msg.textContent = res.message;
+
+                    if (res.success) {
+                        // update the cart count
+                        updateCartCount(res.cart_count);
+                    }
+
+                    // turn on the button after a sec
+                    setTimeout(function() { btn.disabled = false;}, 800);
+                }
+            };
         } // end of addtocart
 
         // update the cart count when adding books.
+        function updateCartCount(count) {
+            var cartLink = document.querySelector("nav a[href='cart.php']");
+            cartLink.textContent = count > 0 ? "View Cart ("+count+")" 
+                : "View Cart";
+        }
     </script>
 
 
