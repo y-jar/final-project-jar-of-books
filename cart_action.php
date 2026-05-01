@@ -112,3 +112,17 @@ if ($action === "add") {
 
 
 
+// self explanitorym but if ye want to know.. it removes the book and updates the count.
+} elseif ($action === "remove") {
+    unset($_SESSION["cart"][$book_id]);
+    echo json_encode([
+        "success"    => true,
+        "message"    => "Item removed.",
+        "cart_count" => cartCount()
+    ]);
+
+    // if something else
+} else {
+    echo json_encode(["success" => false, "message" => "Unknown action."]);
+}
+?>

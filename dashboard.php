@@ -33,6 +33,7 @@ $books = $result->fetch_all(MYSQLI_ASSOC);
     <p>Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</p>
     <p>You are logged in.</p>
 
+    <!-- ==================NAV======================== -->
 
     <!-- nav will show the cart count, edit acccount page, and logout page -->
     <nav>
@@ -66,6 +67,7 @@ $books = $result->fetch_all(MYSQLI_ASSOC);
     <hr>
     <h2>Book Catalog</h2>
 
+    <!-- ===============Book list=================== -->
 
     <!-- if statement to house the book loop [displays my books!] -->
     <?php if (empty($books)): ?>
@@ -113,6 +115,7 @@ $books = $result->fetch_all(MYSQLI_ASSOC);
         <?php endforeach; ?>
     <?php endif; ?>
 
+    <!-- ====================Scripts========================= -->
 
     <!-- Script to handle the interactions from my user -->
     <script>
@@ -143,7 +146,7 @@ $books = $result->fetch_all(MYSQLI_ASSOC);
             xhttp.open("POST", "cart_action.php", true);
             xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
             xhttp.send("action=add&book_id=" + encodeURIComponent(bookId)); 
-            // NOTE, [action=add] and [book_id=" + encodeURIComponent(bookId)] will be used
+            // NOTE for future*, [action=add] and [book_id=" + encodeURIComponent(bookId)] will be used
             // to check in order to add to the cart
         } // end of addtocart
 
