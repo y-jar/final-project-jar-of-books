@@ -75,20 +75,75 @@ foreach ($cart as $item) {
         // re calc total
         function recalcTotal() {
             // vars [subs, total]
+            var subs = document.querySelectorAll("[id^='sub-']");
+            var total = 0;
 
             // for each sub in subs add to total
+            subs.forEach(function(sub){
+                total += parseFloat(sub.textContent)
+            });
 
             // update cart total
+            document.getElementById("cart-total").textContent = total.toFixed(2);
         }
+
 
         // update the quantity [used by user when clicked in the "cart-items" menu]
         function updateQty(bookId, modify) {
-            //
+            // vars [qtyEl, newQty]
+            var qtyEl = document.getElementById("qty-" + bookId);
+            var newQty = parseInt(qtyEl.textContent) + modify;
+            if (newQty < 0) return; // dont go below 0
+
+            // request
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    // var
+                    var res = JSON.parse(this.responseText);
+
+                    // if success, and removed: remove the div, and 
+                    if (res.success) {
+                        if (res.removed) {
+                            // pull the row
+                            var row = document.getElementById("cart-row-" + bookId);
+                            row.remove();
+                            recalcTotal();
+
+                            // if cart is now empty, show empty message
+                            if (document.querySelectorAll("[id^='cart-row-']").length === 0) {
+                                document.getElementById("cart-items").innerHTML = 
+                                    "<p>Your cart is empty! <a href='dashboard.php'>Browse books</a></p>";
+                                document.getElementById("cart-total").textContent = "0.00";
+                            }
+                        } else {
+                            qtyEl.textContent = newQty;
+                            document.getElementById("sub-" + bookId).textContent = res.subtotal;
+                            recalcTotal();
+                        }
+                    } // check to remove and such
+                } // end of ready check
+            };
+
+            // send
+            xhttp.open("POST", "cart_action.php", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("action=update&book_id=" + bookId + "&quantity=" + newQty);
         }
+
 
         // remove an item :O [used by user when clicked in the "cart-items" menu]
         function removeItem(bookId) {
-            //
+            // request
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                //
+            };
+
+            // send
+            xhttp.open("POST", "cart_action.php", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send("action=remove&book_id=" + bookId);
         }
     </script>
 
