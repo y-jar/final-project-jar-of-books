@@ -8,18 +8,40 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
+// vars
 $user_id = $_SESSION["user_id"];
 $address_status = $_POST["address_confirm"] ?? "";
+$cart = $_SESSION["cart"] ?? [];
 
-// In a real app, you'd insert into an 'orders' table here
-// For now, we confirm the transaction is ready for Phase 2 (Stripe)
-if ($address_status === "saved") {
-    echo json_encode([
-        "success" => true, 
-        "message" => "Order Placed! Thank you for shopping at Jar of Books.",
-        "order_id" => rand(1000, 9999) // Temporary placeholder
-    ]);
-} else {
-    echo json_encode(["success" => false, "message" => "Invalid shipping selection."]);
+// ===============CHECKS============================
+
+// valid address check
+
+// validate cart
+
+// ================Main logic==========================
+
+// calc total from session cart
+
+// TRANSACTION: 
+
+
+// a try block to prep an insert into the orders table and then do it.
+try {
+    // insert into order header
+
+    // prep item statment to insert into orders
+
+    // for each loop for each cart $item
+
+    // commit
+
+    // clear cart
+
+    // send results [msg and order id]
+} catch (Exception $e) {
+    // roll back conn
+
+    // send error msg.
 }
 ?>

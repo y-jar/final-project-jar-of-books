@@ -16,6 +16,14 @@ Here is where all the main pages will be housed for the user to interact
 
 ### Index
 
+- index [the start up page]
+- login / register [leads to the dashboard]
+- dashboard [select books to order!] [has logout]
+- edit account [from orders or dashboard, user can edit their data and assign a address]
+- cart [shows all the books the user selected and allows them to edit and then checkout]
+- order page [allows user to checkout their cart and shows total and such, after order will show order id]
+- **Background Pages**
+  - _action [used for ajax functions for their assosiated name] 
 
 ---
 
@@ -24,4 +32,6 @@ Here is where all the main pages will be housed for the user to interact
 ## Dev
 
 **Goals**:
+- maybe add sort later on.. if i got enough time or brain power..
+- do a refresher in 2 weeks
 - 
