@@ -31,12 +31,15 @@ $cart_items = [];
 $total = 0; // just in case
 //add all item data into a var
 while ($row = $result->fetch_assoc()) {
-    $qty = $cart[$row["book_id"]];
+    $qty = $cart[$row["book_id"]]["quantity"];
     $row["quantity"] = $qty;
     $row["subtotal"] = $row["price"] * $qty;
     $total += $row["subtotal"];
     $cart_items[] = $row;
 }
+// forgot taxes! ahhh
+$tax   = $total * 0.07;
+$grand_total = $total + $tax;
 ?>
 
 <!DOCTYPE html>
@@ -45,6 +48,10 @@ while ($row = $result->fetch_assoc()) {
     <title>Finalize Order - Jar of Books</title>
 </head>
 <body>
+    <h1>Checkout</h1>
+    <a href="dashboard.php">← Back to Browsing</a><br>
+    <a href="cart.php">← Back to My Cart</a><br>
+    <hr>
     <h2>Review Your Order</h2>
     
     <!-- Item List 
@@ -57,7 +64,9 @@ while ($row = $result->fetch_assoc()) {
                 - $<?php echo number_format($item["subtotal"], 2); ?>
             </p>
         <?php endforeach; ?>
-        <p><strong>Total: $<?php echo number_format($total, 2); ?></strong></p>
+    <p><strong>Subtotal: $<?php echo number_format($total, 2); ?></strong></p>
+    <p><strong>Tax (7%): $<?php echo number_format($tax, 2); ?></strong></p>
+    <p><strong>Total: $<?php echo number_format($grand_total, 2); ?></strong></p>
 
     <!-- Shipping, Might change, idk. we'll see...
     -->
@@ -73,7 +82,7 @@ while ($row = $result->fetch_assoc()) {
         </select>
         <p><a href="edit_acc.php">Edit Shipping Address</a></p>
 
-    <!-- Payment ?
+    <!-- Payment not at this stage
     -->
 
     <!-- Place Order 

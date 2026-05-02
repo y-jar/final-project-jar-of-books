@@ -88,10 +88,10 @@ if ($action === "add") {
     }
 
     if ($quantity <= 0) {
-        // treat 0 or negative as a remove
+        // 0 or -0 = remove
         unset($_SESSION["cart"][$book_id]);
         echo json_encode([
-            "sucsess" => true,
+            "success" => true,
             "message" => "Item removed.",
             "removed" => true,
             "cart_count" => cartCount()

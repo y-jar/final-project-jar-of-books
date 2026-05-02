@@ -23,9 +23,8 @@ foreach ($cart as $item) {
 </head>
 <body>
     <h1><?php echo htmlspecialchars($_SESSION["username"]); ?>'s Cart</h1>
-    <a href="dashboard.php">← Back to Browsing</a>
-    <a href="cart.php">← Back to My Cart</a>
-
+    <a href="dashboard.php">← Back to Browsing</a><br> <!-- keep forgetting to use BRs -->
+    
     <hr>
 
     <!-- if empty, ill show a link to the dashbord, else show the items in a for each
@@ -43,7 +42,7 @@ foreach ($cart as $item) {
                 <div id="cart-row-<?php echo $book_id; ?>">
                     <!-- title -->
                     <strong><?php echo htmlspecialchars($item["title"]); ?></strong><br>
-                    $<?php echo number_format($item["price", 2]); ?> each<br>
+                    $<?php echo number_format($item["price"], 2); ?> each<br>
 
                     <!-- update quantity -->
                     Qty:
