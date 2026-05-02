@@ -117,6 +117,7 @@ foreach ($cart as $item) {
                                 document.getElementById("cart-total").textContent = "0.00";
                             }
                         } else {
+                            // do the thing julie!
                             qtyEl.textContent = newQty;
                             document.getElementById("sub-" + bookId).textContent = res.subtotal;
                             recalcTotal();
@@ -137,7 +138,23 @@ foreach ($cart as $item) {
             // request
             var xhttp = new XMLHttpRequest();
             xhttp.onreadystatechange = function() {
-                //
+                if (this.readyState == 4 && this.status == 200) {
+                    // var
+                    var res = JSON.parse(this.responseText);
+
+                    // if success: remove row
+                    if (res.success) {
+                        document.getElementById("cart-row-" + bookId).remove();
+                        recalcTotal();
+
+                        //  check if empty
+                        if (document.querySelectorAll("[id^='cart-row-']").length === 0) {
+                            document.getElementById("cart-items").innerHTML = 
+                                "<p>Your cart is empty! <a href='dashboard.php'>Browse books</a></p>";
+                            document.getElementById("cart-total").textContent = "0.00";
+                        }
+                    }
+                }
             };
 
             // send
