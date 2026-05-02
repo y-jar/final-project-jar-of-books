@@ -33,7 +33,7 @@ $total = 0.0;
 foreach ($cart as $item) {
     $total += $item["price"] * $item["quantity"];
 }
-$tax         = $total * 0.07;
+$tax = $total * 0.07;
 $grand_total = $total + $tax;
 
 // TRANSACTION: 
